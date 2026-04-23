@@ -80,8 +80,7 @@ export const JsonTextCellEditor: ReturnType<
  */
 const renderer: CustomRenderer<JsonCell> = {
   kind: GridCellKind.Custom,
-  isMatch: (c): c is JsonCell =>
-    (c.data as Record<string, unknown>).kind === "json-cell",
+  isMatch: (c): c is JsonCell => c.data.kind === "json-cell",
   draw: (args, cell) => {
     const { value, displayValue } = cell.data
     drawTextCell(
