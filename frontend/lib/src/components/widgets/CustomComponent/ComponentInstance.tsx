@@ -249,7 +249,7 @@ function ComponentInstance(props: Props): ReactElement {
     COMPONENT_READY_WARNING_TIME_MS / 4
   )
   const { clear: clearTimeoutWarningElement } = useTimeout(() => {
-    /* eslint-disable-next-line @eslint-react/dom/no-flush-sync -- To keep
+    /* eslint-disable-next-line @eslint-react/dom-no-flush-sync -- To keep
      * behavior the same as before introducing `createRoot` and after, we ensure
      * that the state updates are flushed immediately.
      */
@@ -314,7 +314,7 @@ function ComponentInstance(props: Props): ReactElement {
       // immediately change their frameHeight after mounting). This is wasteful,
       // and it also breaks certain components.
       iframeRef.current.height = height.toString()
-      /* eslint-disable-next-line @eslint-react/dom/no-flush-sync -- To keep
+      /* eslint-disable-next-line @eslint-react/dom-no-flush-sync -- To keep
        * behavior the same as before introducing `createRoot` and after, we ensure
        * that the state updates are flushed immediately.
        */
@@ -335,7 +335,7 @@ function ComponentInstance(props: Props): ReactElement {
       clearTimeoutLog()
       clearTimeoutWarningElement()
       isReadyRef.current = true
-      /* eslint-disable-next-line @eslint-react/dom/no-flush-sync -- To keep
+      /* eslint-disable-next-line @eslint-react/dom-no-flush-sync -- To keep
        * behavior the same as before introducing `createRoot` and after, we ensure
        * that the state updates are flushed immediately.
        */
