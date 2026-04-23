@@ -80,7 +80,9 @@ export const JsonTextCellEditor: ReturnType<
  */
 const renderer: CustomRenderer<JsonCell> = {
   kind: GridCellKind.Custom,
-  isMatch: (c): c is JsonCell => c.data.kind === "json-cell",
+  isMatch: (c): c is JsonCell =>
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- c.data is typed as {} and needs cast to access .kind
+    (c.data as Record<string, unknown>).kind === "json-cell",
   draw: (args, cell) => {
     const { value, displayValue } = cell.data
     drawTextCell(
